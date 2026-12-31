@@ -82,4 +82,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  draw()});
 $('cart').addEventListener('input',e=>{e.target.removeAttribute('aria-invalid');$('erro').hidden=true;draw()});
 $('zap').addEventListener('click',e=>{draw();const falta=($('entrega').checked?['nome','rua','bairro']:['nome']).filter(id=>!$(id).value.trim());if(!document.querySelector('[name=tipo]:checked'))falta.unshift('loja');if(falta.length){e.preventDefault();falta.forEach(id=>$(id).setAttribute('aria-invalid','true'));$('erro').hidden=false;$(falta[0]).focus();return}try{navigator.clipboard.writeText(decodeURIComponent($('zap').href.split('?text=')[1])).catch(()=>{})}catch(e){}});
+ <!-- rebuild Pages -->
 </script>
